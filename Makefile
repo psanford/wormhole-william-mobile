@@ -45,9 +45,10 @@ release: $(AAR_OUTPUT)
 $(AAR_OUTPUT): $(shell find $(GO_WORMHOLE_PKG) -name '*.go' -type f)
 	mkdir -p $(dir $@)
 	PATH=$(TOOLSBIN):$(PATH) $(GOMOBILE) bind -v \
+		-trimpath \
 		-target=android \
 		-androidapi 24 \
-		-ldflags='-extldflags=-Wl,-z,max-page-size=16384' \
+		-ldflags='-extldflags=-Wl,-z,max-page-size=16384 -buildid=' \
 		-o $@ \
 		$(GO_WORMHOLE_PKG)
 
